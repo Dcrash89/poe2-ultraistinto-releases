@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POE2 Ultraistinto — Download</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0e0f13; --panel: #161922; --panel2: #14161c;
+        --gold: #d7b85d; --gold2: #e6c876; --violet: #6f68d9; --ember: #e0703a;
+        --text: #eceae2; --muted: #9aa0a6; --border: #2a2e38; --green: #4ed38a;
+        --display: "Cinzel", Georgia, serif; --body: "Inter", system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background:
+          radial-gradient(1100px 560px at 100% -8%, rgba(111,104,217,.10), transparent 60%),
+          radial-gradient(900px 520px at -8% 112%, rgba(224,112,58,.08), transparent 62%),
+          var(--bg);
+        color: var(--text); font-family: var(--body); line-height: 1.55;
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        padding: 48px 20px 60px;
+      }
+      .wrap { width: 100%; max-width: 760px; }
+      .brand { display: flex; align-items: center; gap: 12px; justify-content: center; }
+      .brand .mark { font-size: 34px; filter: drop-shadow(0 0 12px rgba(215,184,93,.5)); }
+      h1 {
+        font-family: var(--display); color: var(--gold); margin: 8px 0 2px;
+        font-size: 40px; text-align: center; letter-spacing: .5px;
+        text-shadow: 0 0 24px rgba(215,184,93,.25);
+      }
+      .tagline { text-align: center; color: var(--muted); margin: 0 0 30px; font-size: 16px; }
+      .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px 0 8px; }
+      .download {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-size: 19px; font-weight: 800; text-decoration: none;
+        color: #1a1206; background: linear-gradient(180deg, var(--gold2), var(--gold));
+        padding: 16px 30px; border-radius: 14px;
+        box-shadow: 0 10px 30px -8px rgba(215,184,93,.5), inset 0 0 0 1px rgba(0,0,0,.2);
+        transition: transform .12s, box-shadow .12s;
+      }
+      .download:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -8px rgba(215,184,93,.7); }
+      .meta { color: var(--muted); font-size: 13px; }
+      .meta a { color: var(--gold); }
+      .card {
+        background: linear-gradient(180deg, var(--panel), var(--panel2));
+        border: 1px solid var(--border); border-radius: 16px;
+        padding: 24px 26px; margin: 26px 0;
+      }
+      .card h2 { font-family: var(--display); color: var(--gold); margin: 0 0 14px; font-size: 22px; }
+      ol.steps { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 14px; }
+      ol.steps li { display: flex; gap: 14px; align-items: flex-start; }
+      .num {
+        flex: 0 0 30px; height: 30px; border-radius: 50%; display: flex;
+        align-items: center; justify-content: center; font-family: var(--display);
+        font-weight: 800; color: var(--gold); background: rgba(215,184,93,.12);
+      }
+      .num.warn { color: var(--ember); background: rgba(224,112,58,.14); }
+      li strong { display: block; }
+      li span { color: var(--muted); font-size: 14px; }
+      .trust { display: grid; gap: 10px; }
+      .trust div { display: flex; gap: 10px; align-items: flex-start; }
+      .trust .ok { color: var(--green); font-weight: 800; }
+      .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
+      code { background: #11141b; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand"><span class="mark">⚡</span></div>
+      <h1>POE2 Ultraistinto</h1>
+      <p class="tagline">Il tuo assistente per il trading di Path of Exile 2.</p>
+
+      <div class="cta">
+        <a class="download" id="dl" href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest/download/POE2-Ultraistinto-Setup.exe">
+          ⬇ Scarica per Windows
+        </a>
+        <span class="meta">Versione <span id="ver">più recente</span> · Windows 10/11 · <a id="allrel" href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest">note di rilascio &amp; checksum</a></span>
+      </div>
+
+      <div class="card">
+        <h2>Come si installa (1 minuto)</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><div><strong>Scarica e apri</strong><span>Clicca «Scarica per Windows» e apri il file <code>POE2-Ultraistinto-Setup.exe</code>. Niente terminale, niente account.</span></div></li>
+          <li><span class="num warn">2</span><div><strong>Se Windows avvisa, è normale</strong><span>Apparirà «Windows ha protetto il PC». Clicca <strong>Ulteriori informazioni</strong> → <strong>Esegui comunque</strong>. Succede con le app nuove non ancora firmate da una grande azienda — l'app è la stessa.</span></div></li>
+          <li><span class="num">3</span><div><strong>Fatto</strong><span>L'installazione è per il tuo utente (nessun permesso amministratore). Apri «POE2 Ultraistinto» e segui i 4 passi guidati.</span></div></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>È sicuro?</h2>
+        <div class="trust">
+          <div><span class="ok">✓</span><span><strong>Aggiornamenti firmati crittograficamente</strong> — l'app verifica la firma di ogni update prima di installarlo, e si aggiorna da sola dalle Impostazioni.</span></div>
+          <div><span class="ok">✓</span><span><strong>Integrità verificabile</strong> — ogni versione include un checksum SHA256 (in <a href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest">note di rilascio</a>) per controllare il file scaricato.</span></div>
+          <div><span class="ok">✓</span><span><strong>Nessun login, nessun token</strong> — funziona senza account. Usa solo dati pubblici e ciò che vedi sul sito di trade.</span></div>
+        </div>
+      </div>
+
+      <p class="note">
+        This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+      </p>
+    </div>
+
+    <script>
+      // Mostra la versione più recente (best-effort, non blocca il download).
+      fetch("https://api.github.com/repos/Dcrash89/poe2-ultraistinto-releases/releases/latest")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => { if (j && j.tag_name) document.getElementById("ver").textContent = j.tag_name; })
+        .catch(() => {});
+    </script>
+  </body>
+</html>
