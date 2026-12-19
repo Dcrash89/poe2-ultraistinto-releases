@@ -1,114 +1,249 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>POE2 Ultraistinto — Download</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg: #0e0f13; --panel: #161922; --panel2: #14161c;
-        --gold: #d7b85d; --gold2: #e6c876; --violet: #6f68d9; --ember: #e0703a;
-        --text: #eceae2; --muted: #9aa0a6; --border: #2a2e38; --green: #4ed38a;
-        --display: "Cinzel", Georgia, serif; --body: "Inter", system-ui, sans-serif;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0; background:
-          radial-gradient(1100px 560px at 100% -8%, rgba(111,104,217,.10), transparent 60%),
-          radial-gradient(900px 520px at -8% 112%, rgba(224,112,58,.08), transparent 62%),
-          var(--bg);
-        color: var(--text); font-family: var(--body); line-height: 1.55;
-        min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-        padding: 48px 20px 60px;
-      }
-      .wrap { width: 100%; max-width: 760px; }
-      .brand { display: flex; align-items: center; gap: 12px; justify-content: center; }
-      .brand .mark { font-size: 34px; filter: drop-shadow(0 0 12px rgba(215,184,93,.5)); }
-      h1 {
-        font-family: var(--display); color: var(--gold); margin: 8px 0 2px;
-        font-size: 40px; text-align: center; letter-spacing: .5px;
-        text-shadow: 0 0 24px rgba(215,184,93,.25);
-      }
-      .tagline { text-align: center; color: var(--muted); margin: 0 0 30px; font-size: 16px; }
-      .cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px 0 8px; }
-      .download {
-        display: inline-flex; align-items: center; gap: 12px;
-        font-size: 19px; font-weight: 800; text-decoration: none;
-        color: #1a1206; background: linear-gradient(180deg, var(--gold2), var(--gold));
-        padding: 16px 30px; border-radius: 14px;
-        box-shadow: 0 10px 30px -8px rgba(215,184,93,.5), inset 0 0 0 1px rgba(0,0,0,.2);
-        transition: transform .12s, box-shadow .12s;
-      }
-      .download:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -8px rgba(215,184,93,.7); }
-      .meta { color: var(--muted); font-size: 13px; }
-      .meta a { color: var(--gold); }
-      .card {
-        background: linear-gradient(180deg, var(--panel), var(--panel2));
-        border: 1px solid var(--border); border-radius: 16px;
-        padding: 24px 26px; margin: 26px 0;
-      }
-      .card h2 { font-family: var(--display); color: var(--gold); margin: 0 0 14px; font-size: 22px; }
-      ol.steps { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 14px; }
-      ol.steps li { display: flex; gap: 14px; align-items: flex-start; }
-      .num {
-        flex: 0 0 30px; height: 30px; border-radius: 50%; display: flex;
-        align-items: center; justify-content: center; font-family: var(--display);
-        font-weight: 800; color: var(--gold); background: rgba(215,184,93,.12);
-      }
-      .num.warn { color: var(--ember); background: rgba(224,112,58,.14); }
-      li strong { display: block; }
-      li span { color: var(--muted); font-size: 14px; }
-      .trust { display: grid; gap: 10px; }
-      .trust div { display: flex; gap: 10px; align-items: flex-start; }
-      .trust .ok { color: var(--green); font-weight: 800; }
-      .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
-      code { background: #11141b; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
-    </style>
-  </head>
-  <body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0d0b">
+  <meta name="description" content="Ultraistinto per Path of Exile 2. Segui una build, confronta gli oggetti con PoB2 e gestisci mercato, ricerche Live e acquisti su Windows.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  <meta property="og:title" content="Ultraistinto · Il tuo assistente per Path of Exile 2">
+  <meta property="og:description" content="Equipaggiamento, build e mercato sul tuo PC. Guarda il video e scarica la versione di prova per Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://dcrash89.github.io/poe2-ultraistinto-releases/assets/copertina.jpg">
+  <title>Ultraistinto — Assistente per Path of Exile 2 su Windows</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icona.png">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="preload" href="assets/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/esule.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="inizio">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inizio" aria-label="Ultraistinto, torna in alto"><img src="assets/icona.png" alt="" width="50" height="50" class="mark"><span>Ultraistinto</span></a>
+    <nav id="menu" aria-label="Navigazione principale">
+      <a href="#funzioni">Funzioni</a>
+      <a href="#installazione">Installazione</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="bar-end">
+      <a class="button top-download" data-download href="download/POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe" download="POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#down"></use></svg><span>Scarica</span></a>
+      <button type="button" class="navtoggle" aria-expanded="false" aria-label="Menu" aria-controls="menu"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#menu"></use></svg><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#close"></use></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenuto">
+  <section class="hero" aria-labelledby="titolo">
+    <img class="keyart" fetchpriority="high" src="assets/esule.webp" width="1942" height="809" alt="">
+    <div class="vignette"></div>
+    <div class="wrap hero-inner">
+      <div class="lead">
+        <p class="eyebrow game"><span class="orn" aria-hidden="true"></span>Assistente per Path of Exile 2</p>
+        <h1 id="titolo">Ultraistinto</h1>
+        <p class="intro">Segui la tua build in gioco. Confronta gli oggetti, monitora il mercato e gestisci gli acquisti.</p>
+        <div class="actions">
+          <a class="button primary" data-download href="download/POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe" download="POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#windows"></use></svg><span>Scarica per Windows</span></a>
+          <a class="watch" id="trailer-open" href="assets/ultraistinto.mp4" aria-haspopup="dialog"><span class="play"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#play"></use></svg></span><span>Guarda il video</span><span class="duration">1:28</span></a>
+        </div>
+        <p class="metadata"><a href="#versione" data-open="versione">Prova · v0.5.65-rc.2</a><i></i>Windows 10/11 x64<i></i>6,5 MB</p>
+      </div>
+    </div>
+    <a class="descend" href="#funzioni" aria-label="Scopri le funzioni"><span></span></a>
+  </section>
+  <section id="funzioni" class="features" aria-label="Funzioni di Ultraistinto">
+    <div class="rail">
+      <div class="wrap tabs" role="tablist" aria-label="Scopri le funzioni">
+        <button role="tab" type="button" id="tab-gem" aria-controls="panel-gem" aria-selected="true" tabindex="0"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#gem"></use></svg><span>Oggetti</span></button>
+        <button role="tab" type="button" id="tab-book" aria-controls="panel-book" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#book"></use></svg><span>Build</span></button>
+        <button role="tab" type="button" id="tab-coins" aria-controls="panel-coins" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#coins"></use></svg><span>Mercato</span></button>
+        <button role="tab" type="button" id="tab-buy" aria-controls="panel-buy" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#buy"></use></svg><span>Acquisti</span></button>
+        <button role="tab" type="button" id="tab-tree" aria-controls="panel-tree" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#tree"></use></svg><span>PoB2</span></button>
+        <button role="tab" type="button" id="tab-anvil" aria-controls="panel-anvil" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#anvil"></use></svg><span>Crafting</span></button>
+      </div>
+    </div>
     <div class="wrap">
-      <div class="brand"><span class="mark">⚡</span></div>
-      <h1>POE2 Ultraistinto</h1>
-      <p class="tagline">Il tuo assistente per il trading di Path of Exile 2.</p>
-
-      <div class="cta">
-        <a class="download" id="dl" href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest/download/POE2-Ultraistinto-Setup.exe">
-          ⬇ Scarica per Windows
-        </a>
-        <span class="meta">Versione <span id="ver">più recente</span> · Windows 10/11 · <a id="allrel" href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest">note di rilascio &amp; checksum</a></span>
-      </div>
-
-      <div class="card">
-        <h2>Come si installa (1 minuto)</h2>
-        <ol class="steps">
-          <li><span class="num">1</span><div><strong>Scarica e apri</strong><span>Clicca «Scarica per Windows» e apri il file <code>POE2-Ultraistinto-Setup.exe</code>. Niente terminale, niente account.</span></div></li>
-          <li><span class="num warn">2</span><div><strong>Se Windows avvisa, è normale</strong><span>Apparirà «Windows ha protetto il PC». Clicca <strong>Ulteriori informazioni</strong> → <strong>Esegui comunque</strong>. Succede con le app nuove non ancora firmate da una grande azienda — l'app è la stessa.</span></div></li>
-          <li><span class="num">3</span><div><strong>Fatto</strong><span>L'installazione è per il tuo utente (nessun permesso amministratore). Apri «POE2 Ultraistinto» e segui i 4 passi guidati.</span></div></li>
-        </ol>
-      </div>
-
-      <div class="card">
-        <h2>È sicuro?</h2>
-        <div class="trust">
-          <div><span class="ok">✓</span><span><strong>Aggiornamenti firmati crittograficamente</strong> — l'app verifica la firma di ogni update prima di installarlo, e si aggiorna da sola dalle Impostazioni.</span></div>
-          <div><span class="ok">✓</span><span><strong>Integrità verificabile</strong> — ogni versione include un checksum SHA256 (in <a href="https://github.com/Dcrash89/poe2-ultraistinto-releases/releases/latest">note di rilascio</a>) per controllare il file scaricato.</span></div>
-          <div><span class="ok">✓</span><span><strong>Nessun login, nessun token</strong> — funziona senza account. Usa solo dati pubblici e ciò che vedi sul sito di trade.</span></div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-gem" aria-labelledby="tab-gem">
+        <div class="story">
+          <p class="eyebrow"><span class="index">01</span><span class="orn" aria-hidden="true"></span>Valutazione in gioco</p>
+          <h2>Vale la pena<br>equipaggiarlo?</h2>
+          <p>Passa il mouse su un oggetto identificato in inglese e premi <kbd>Ctrl</kbd> + <kbd>C</kbd>. La scheda in gioco confronta le statistiche con il pezzo che indossi, se hai collegato il personaggio.</p>
+          <p>Con abbastanza annunci simili, vedi anche una stima del prezzo.</p>
+          <button type="button" class="textlink" data-tab="tree">Simula il cambio con PoB2 <svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></button>
+        </div>
+        <div class="specimen">
+          <div class="relic"><img src="assets/ember-grip.webp" width="340" height="340" loading="lazy" alt="Illustrazione dell’anello di prova con un’ambra incastonata"></div>
+          <div class="plate">
+            <div class="plate-top"><span>Ember Grip</span><small>Anello · Liv. 15</small></div>
+            <div class="row"><span>Vita</span><span>425</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>441</strong><b class="gain">+16</b></div>
+            <div class="row"><span>Res. al fuoco</span><span>−24%</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>−12%</strong><b class="gain">+12 pt</b></div>
+            <div class="caption">Esempio · Shadow, livello 24 · Primo anello</div>
+          </div>
         </div>
       </div>
-
-      <p class="note">
-        This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-      </p>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-book" aria-labelledby="tab-book" hidden>
+        <div class="story">
+          <p class="eyebrow"><span class="index">02</span><span class="orn" aria-hidden="true"></span>Guida in sovrimpressione</p>
+          <h2>La tua build,<br>in partita.</h2>
+          <p>Salva una guida in Build e scegli la fase. Con <kbd>Alt</kbd> + <kbd>B</kbd> richiami abilità, gemme ed equipaggiamento senza cercare ogni volta il punto giusto della guida.</p>
+          <p>Se colleghi il personaggio, la scheda evidenzia i requisiti verificabili e quello che manca. Puoi cambiare la scorciatoia nelle impostazioni.</p>
+          <a class="textlink" href="#installazione">Come iniziare<svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></a>
+        </div>
+        <figure class="guide-preview">
+          <img src="assets/guida.webp" width="410" height="538" alt="Anteprima della guida in gioco con selettore di fase e schede per abilità, gemme ed equipaggiamento" loading="lazy">
+          <figcaption class="caption">Overlay di Ultraistinto · Guida di esempio</figcaption>
+        </figure>
+      </div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-coins" aria-labelledby="tab-coins" hidden>
+        <div class="story">
+          <p class="eyebrow"><span class="index">03</span><span class="orn" aria-hidden="true"></span>Trade e valute</p>
+          <h2>Che prezzo ha<br>nella tua lega?</h2>
+          <p>Salva più ricerche Live per il tuo personaggio o per la rivendita. Confronta ogni offerta con gli annunci simili e segui il cambio delle valute, con lo storico e le fonti della lega.</p>
+          <p>Scudo inflazione confronta i rendimenti storici su 24 ore. Aprendo History recuperi le vendite e, quando sono abbinate agli acquisti, puoi vedere il margine.</p>
+          <a class="textlink" href="#installazione">Come iniziare<svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></a>
+        </div>
+        <div class="plate rates">
+          <div class="plate-top"><span>Cambi orari</span><small>In Exalted Orb</small></div>
+          <div class="rate"><span>Divine Orb</span><meter min="0" max="100" value="100" aria-label="Indicatore relativo in scala logaritmica"></meter><b>303,84 <small>ex</small></b></div>
+          <div class="rate"><span>Chaos Orb</span><meter min="0" max="100" value="49" aria-label="Indicatore relativo in scala logaritmica"></meter><b>15,37 <small>ex</small></b></div>
+          <div class="rate"><span>Orb of Alchemy</span><meter min="0" max="100" value="17" aria-label="Indicatore relativo in scala logaritmica"></meter><b>1,60 <small>ex</small></b></div>
+          <div class="rate"><span>Regal Orb</span><meter min="0" max="100" value="12" aria-label="Indicatore relativo in scala logaritmica"></meter><b>0,99 <small>ex</small></b></div>
+          <div class="caption">Esempio storico · Conquerors of Wraeclast<br><a href="https://web.poecdn.com/api/currency-exchange/poe2/1797696000" target="_blank" rel="noopener">Volumi GGG del 19/12/2026, 16–17 UTC</a> · Scala logaritmica</div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-buy" aria-labelledby="tab-buy" hidden>
+        <div class="story">
+          <p class="eyebrow"><span class="index">04</span><span class="orn" aria-hidden="true"></span>Acquisto istantaneo</p>
+          <h2>Fino a dove<br>vuoi arrivare?</h2>
+          <p>Quando un annuncio corrisponde ai tuoi filtri, puoi fermarti all’avviso. Con le opzioni automatiche, Ultra Istinto può richiedere il viaggio al rifugio e l’assistente visivo può comprare dal mercante.</p>
+          <p>Le azioni automatiche possono spendere valuta e comportare la sospensione dell’account. Ogni opzione richiede un consenso separato. Per la prova lasciale spente.</p>
+          <a class="textlink" data-trailer="51.04" href="assets/ultraistinto.mp4#t=51.04" aria-haspopup="dialog">Guarda la simulazione<svg aria-hidden="true" focusable="false" class="i"><use href="assets/icons.svg#play"></use></svg></a>
+        </div>
+        <div class="plate trade-example">
+          <div class="plate-top"><span>Ember Grip</span><small>Annuncio di esempio</small></div>
+          <div class="ask"><img src="assets/ember-grip.webp" alt="" width="95" height="95" loading="lazy"><div><strong>12 ex</strong><span>Mediana degli annunci simili · 16 ex</span></div></div>
+          <ol class="buy-list">
+            <li><b>Avviso Live</b>Controlla prezzo, venditori e oggetti simili.</li>
+            <li><b>Viaggio al rifugio</b>Per gli annunci con acquisto istantaneo.</li>
+            <li><b>Acquisto automatico</b>Il controllo del prezzo con OCR è facoltativo.</li>
+          </ol>
+          <div class="caption">La conferma usa l’inventario calibrato. Gli esiti incerti restano da verificare. <a href="#rischi" data-open="rischi">Leggi i rischi</a></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-tree" aria-labelledby="tab-tree" hidden>
+        <div class="story">
+          <p class="eyebrow"><span class="index">05</span><span class="orn" aria-hidden="true"></span>Simulazione con PoB2</p>
+          <h2>Cosa cambia<br>davvero?</h2>
+          <p>Un anello con più vita può ridurre il danno. Con Path of Building 2 scegli abilità e set di armi, poi confronti i valori prima e dopo la sostituzione.</p>
+          <p>Qui vedi lo stesso anello su due personaggi di prova. Il risultato dipende dalla configurazione salvata.</p>
+          <a class="textlink" href="#pob2" data-open="pob2">Come collegare PoB2 <svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></a>
+        </div>
+        <div class="plate simulation">
+          <div class="character" role="group" aria-label="Cambia personaggio di esempio">
+            <button type="button" aria-pressed="true" data-player="shadow">Shadow · 24</button>
+            <button type="button" aria-pressed="false" data-player="monk">Monk · 97</button>
+          </div>
+          <div aria-live="polite">
+            <div id="shadow">
+              <div class="plate-top"><span>Freezing Trap</span><small>Set I</small></div>
+              <div class="row"><span>DPS</span><span>72,87</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>69,28</strong><b class="loss">−4,9%</b></div>
+              <div class="row"><span>Vita</span><span>425</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>441</strong><b class="gain">+16</b></div>
+              <p>Guadagni vita e perdi il 4,9% di danno al secondo.</p>
+            </div>
+            <div id="monk" hidden>
+              <div class="plate-top"><span>Quarterstaff Strike</span><small>Set I</small></div>
+              <div class="row"><span>DPS</span><span>67.266</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>60.969</strong><b class="loss">−9,4%</b></div>
+              <div class="row"><span>Vita</span><span>1</span><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg><strong>1</strong><b class="gain">=</b></div>
+              <p>Il danno al secondo scende del 9,4%. La vita rimane a 1.</p>
+            </div>
+          </div>
+          <div class="caption">Calcolo locale con PoB2 0.26.0 · Anello di prova<br>DPS della singola abilità nelle condizioni salvate</div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" tabindex="0" id="panel-anvil" aria-labelledby="tab-anvil" hidden>
+        <div class="story">
+          <p class="eyebrow"><span class="index">06</span><span class="orn" aria-hidden="true"></span>Crafting</p>
+          <h2>Parti dalla<br>base giusta.</h2>
+          <p>Cerca la base, consulta i prefissi e i suffissi del catalogo e controlla i requisiti dei modificatori. Puoi capire cosa cercare prima di spendere valuta.</p>
+          <p>Le possibilità dipendono anche dal livello e dalle proprietà dell’oggetto.</p>
+          <a class="textlink" href="#installazione">Come iniziare<svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></a>
+        </div>
+        <div class="craft">
+          <svg aria-hidden="true" focusable="false" class="i craft-mark"><use href="assets/icons.svg#anvil"></use></svg>
+          <div class="plate">
+            <div class="plate-top"><span>Dusk Ring</span><small>Catalogo · Anelli</small></div>
+            <div class="counts"><span><strong>13</strong>Prefissi</span><span><strong>18</strong>Suffissi</span></div>
+            <div class="caption">Esempio dal catalogo di prova · Voci per questa base</div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <script>
-      // Mostra la versione più recente (best-effort, non blocca il download).
-      fetch("https://api.github.com/repos/Dcrash89/poe2-ultraistinto-releases/releases/latest")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => { if (j && j.tag_name) document.getElementById("ver").textContent = j.tag_name; })
-        .catch(() => {});
-    </script>
-  </body>
+    <noscript><p class="wrap">Il video mostra acquisti simulati. Le azioni automatiche possono comportare la sospensione dell’account. <a href="#rischi">Leggi i rischi</a>. La guida si apre in gioco con Alt+B. Il confronto dei danni richiede PoB2 0.26.0. Puoi consultare i passi qui sotto e scaricare il file anche senza JavaScript.</p></noscript>
+  </section>
+  <section id="installazione" class="installation" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-title"><p class="eyebrow"><span class="orn"></span>Installazione<span class="orn"></span></p><h2 id="install-title">Primo avvio in tre passi</h2></div>
+      <ol class="steps">
+        <li><span class="stepno">01</span><h3>Installa Ultraistinto</h3><p>Scarica il file <b>.exe</b>, controlla che la versione sia 0.5.65-rc.2 e segui le istruzioni di Windows. PoB2 è facoltativo.</p></li>
+        <li><span class="stepno">02</span><h3>Scegli da dove partire</h3><p>Apri <b>Primi passi</b> con il punto interrogativo. Per la prima prova premi <b>Pausa tutte</b>, lascia la modalità PROVA e tieni Ultra Istinto spento. Controlla la lega.</p></li>
+        <li><span class="stepno">03</span><h3>Prova il confronto</h3><p>In <b>Sistema → Impostazioni → Valutazione in gioco</b>, attiva l’overlay. In gioco copia un oggetto identificato in inglese con <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p></li>
+      </ol>
+      <div class="second-download">
+        <a class="button primary" data-download href="download/POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe" download="POE2-Ultraistinto-0.5.65-rc.2-x64-setup.exe"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#windows"></use></svg><span>Scarica per Windows</span></a>
+        <p>Versione di prova · 0.5.65-rc.2 · 6,5 MB<br><a href="#versione" data-open="versione">Dettagli e verifica del file</a></p>
+      </div>
+      <p class="caution"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#shield"></use></svg><span>Questo installer non è firmato per Windows. Se compare «Editore sconosciuto», fermati e controlla la provenienza del file. Lascia attive le protezioni di Windows.</span></p>
+    </div>
+  </section>
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <div><p class="eyebrow"><span class="orn"></span>Supporto</p><h2 id="faq-title">Domande<br> frequenti</h2></div>
+    <div class="answers">
+      <details><summary>Serve un account?</summary><div class="answer"><p>Puoi consultare una guida salvata e analizzare un oggetto incollato senza creare un account Ultraistinto. Il sito Trade e l’importazione di un personaggio online possono richiedere l’accesso attraverso i rispettivi servizi.</p></div></details>
+      <details id="pob2"><summary>Come collego il mio personaggio con PoB2?</summary><div class="answer">
+        <p>In <b>Build → Aggiorna il personaggio → Collegamento PoB2</b> premi «Verifica». Se ti serve il motore, usa la <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0" target="_blank" rel="noopener">versione ufficiale 0.26.0 <svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#external"></use></svg></a>. Se hai una versione diversa, conserva l’installazione e prova un salvataggio XML compatibile.</p>
+        <ol><li>Importa albero e oggetti del personaggio in PoB2, salva e chiudi il programma.</li><li>In Ultraistinto apri «Elenco PG», scegli il personaggio e premi «Aggiorna PG». Controlla data e set di armi.</li><li>Per stimare il danno attiva «Simula il cambio con PoB2» e seleziona un’abilità.</li></ol>
+        <p>Dopo un cambio di equipaggiamento in gioco richiedi un nuovo aggiornamento. «Rileggi dati locali» usa i dati già presenti sul PC. Ultraistinto non installa aggiornamenti di PoB2.</p>
+      </div></details>
+      <details><summary>Ho premuto Ctrl+C e non vedo la scheda. Cosa controllo?</summary><div class="answer"><p>Tieni aperto Ultraistinto e verifica che il pulsante nelle impostazioni indichi «Spegni overlay». Copia un equipaggiamento identificato in inglese mentre il gioco è in primo piano. Prova lo stesso testo nel riquadro di valutazione dell’app. Se funziona lì, verifica il lato dello schermo e la durata scelti.</p></div></details>
+      <details><summary>Perché a volte mancano prezzo, statistiche o danno?</summary><div class="answer"><p>La stima di mercato richiede annunci confrontabili. Il confronto del danno richiede un personaggio compatibile, un’abilità e il suo set. Un dato assente resta da verificare. Lo zero indica un valore disponibile. Controlla sempre la data dell’ultima sincronizzazione.</p></div></details>
+      <details id="rischi"><summary>Quali rischi ci sono per il mio account?</summary><div class="answer"><p>Ultraistinto è un progetto indipendente. Le funzioni che inviano richieste di trade o interagiscono automaticamente con il gioco richiedono una conferma separata e possono comportare la sospensione dell’account. L’accettazione nell’app non equivale al permesso di Grinding Gear Games. L’acquisto automatico spende la valuta di gioco. La verifica del prezzo è opzionale e il riconoscimento visivo può sbagliare. Per la prova tieni spente le automazioni. Leggi le <a href="https://www.pathofexile.com/developer/docs" target="_blank" rel="noopener">regole per le app</a> e le <a href="https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy" target="_blank" rel="noopener">condizioni di GGG</a>.</p></div></details>
+      <details><summary>Come ricevo gli aggiornamenti?</summary><div class="answer"><p>Apri <b>Sistema → Impostazioni → Controlla aggiornamenti</b>. «Scarica e installa» compare quando il canale stabile offre una versione più recente. L’app verifica la firma del pacchetto. Le versioni di prova possono essere più nuove di quella sul canale stabile.</p></div></details>
+      <details id="versione"><summary>Versione, requisiti e verifica del download</summary><div class="answer">
+        <p>Ultraistinto 0.5.65-rc.2 · Windows 10 o 11 a 64 bit (x64) · 6.545.905 byte. Questa versione di prova include il confronto con PoB2 0.26.0, le conferme separate delle funzioni a rischio e il nuovo emblema.</p>
+        <p>Windows può indicare «Editore sconosciuto» perché il file non ha firma Authenticode. In caso di dubbi non eseguirlo. Puoi confrontare l’impronta SHA-256 con quella ottenuta tramite <code>Get-FileHash</code> in PowerShell.</p>
+        <div class="hash"><code id="digest">469d79f2c4c6f94858524d43e4418bb99f84aaf15984dfa39dd885d4eb179595</code><button type="button" aria-label="Copia impronta SHA-256" id="copy"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#copy"></use></svg></button></div><span class="feedback" aria-live="polite"></span>
+      </div></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#inizio" aria-label="Ultraistinto, torna in alto"><img src="assets/icona.png" alt="" width="50" height="50" class="mark"><span>Ultraistinto</span></a><p>Progetto indipendente per Path of Exile 2.<br>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p><a class="up" href="#inizio" aria-label="Torna in alto"><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#arrow"></use></svg></a></div></footer>
+<dialog id="trailer" aria-label="Ultraistinto · Un anello a 12 ex">
+  <div class="film-head"><span>Ultraistinto · Un anello a 12 ex</span><button type="button" id="trailer-close" aria-label="Chiudi video" autofocus><svg aria-hidden="true" focusable="false" class="i "><use href="assets/icons.svg#close"></use></svg></button></div>
+  <video id="film" aria-describedby="film-note" controls playsinline preload="none" poster="assets/copertina.jpg" aria-label="Video di presentazione. Testi a schermo e musica strumentale." width="1920" height="1080"><source src="assets/ultraistinto.mp4" type="video/mp4"><track kind="captions" label="Italiano" srclang="it" src="assets/ultraistinto.vtt"></video>
+  <div class="film-chapters" role="group" aria-label="Vai a un capitolo">
+    <button type="button" data-time="0"><span>0:00</span>Anello</button>
+    <button type="button" data-time="8.61"><span>0:09</span>Build</button>
+    <button type="button" data-time="16.83"><span>0:17</span>PoB2</button>
+    <button type="button" data-time="24.61"><span>0:25</span>Craft</button>
+    <button type="button" data-time="28.93"><span>0:29</span>Mercato</button>
+    <button type="button" data-time="40.1"><span>0:40</span>Trade</button>
+    <button type="button" data-time="51.04"><span>0:51</span>Acquisto</button>
+    <button type="button" data-time="69.51"><span>1:10</span>Esiti</button>
+  </div>
+  <div class="film-note" id="film-note"><strong>Simulazione.</strong> Gli automatismi richiedono consenso, possono spendere valuta e comportare la sospensione dell’account. <a href="#rischi" id="film-risk">Rischi e regole</a></div>
+  <details class="transcript"><summary>Trascrizione, fonti e musica</summary>
+    <p><b>00:00 · Un anello a 12 ex. Lo compri?</b> Ultraistinto è un assistente indipendente per Path of Exile 2 su Windows.</p>
+    <p><b>00:09 · Segui la build.</b> Salva una guida, collega il personaggio e usa Alt+B per la fase che stai giocando. La Shadow di esempio ha Freezing Trap. Le mancano il supporto Frost Nexus e 12 punti di resistenza al fuoco sull’anello rispetto all’obiettivo della guida.</p>
+    <p><b>00:17 · Confronto ed equipaggiamento.</b> Con Ctrl+C confronti un oggetto trovato in gioco. Con PoB2 0.26.0, sulla Shadow al livello 24, l’anello di prova dà 16 punti vita in più, ma riduce del 4,9% i DPS di Freezing Trap nel primo set. Nel catalogo di crafting la base Dusk Ring ha 13 prefissi e 18 suffissi da esaminare.</p>
+    <p><b>00:29 · Mercato.</b> Il rapporto tra i volumi scambiati di Exalted e Divine passa da 274,22 a 303,84 nella lega Conquerors of Wraeclast. Sono otto intervalli orari del 19 dicembre 2026, dalle 09 alle 17 UTC, ottenuti dalla <a href="https://www.pathofexile.com/developer/docs/reference#currencyexchange" target="_blank" rel="noopener">Currency Exchange di GGG</a>. Scudo inflazione confronta i rendimenti storici su periodi di 24 ore, al netto dello spread stimato.</p>
+    <p><b>00:40 · Trade e ricerche Live.</b> Dalla guida passi alla ricerca con i filtri indicati, quando disponibili. Puoi salvare più ricerche. Nell’esempio il prezzo è inferiore del 25% alla mediana di 16 ex. Il prezzo di rivendita resta incerto.</p>
+    <p><b>00:51 · Automatismi.</b> Puoi fermarti all’avviso oppure autorizzare separatamente il viaggio al rifugio e l’acquisto automatico dal mercante. Con la verifica OCR attiva, un prezzo diverso o illeggibile blocca il clic. L’assistente può lasciare il rifugio o riprendere la ricerca dopo un tentativo fallito. PANIC interrompe l’azione.</p>
+    <p><b>01:10 · Esiti e rivendita.</b> L’inventario calibrato aiuta a distinguere un acquisto confermato da un tentativo da verificare. Aprendo History recuperi le vendite. Se l’app abbina una vendita a 18 ex a un acquisto da 12, mostra un margine di 6 ex. Per la Shadow dell’esempio scegliamo di tenere l’anello.</p>
+    <p>Le schermate di guida e confronto provengono dalla versione di prova. Le animazioni illustrano il funzionamento. Annunci, azioni in gioco e compravendite sono simulati. La stima del danno si riferisce alla sola configurazione provata. Musica strumentale <cite>Forge of the Void</cite>, creata con Suno.</p>
+  </details>
+</dialog>
+</body>
 </html>
